@@ -1,0 +1,11 @@
+{
+  "name": "gallery-server",
+  "version": "1.0.0",
+  "description": "Auto gallery - taruh foto/video di media/, langsung tampil!",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "license": "MIT"
+}
