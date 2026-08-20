@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyUniverss - S'Memoriezzz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
     <style>
         /* ================= RESET & BASE ================= */
         body {
             margin: 0;
             overflow: hidden;
-            background: radial-gradient(circle at center, #3d2b08 0%, #1c1303 50%, #050300 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1b1233 0%, #100a24 50%, #080415 100%);
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
             user-select: none;
         }
 
@@ -28,12 +31,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(20, 14, 4, 0.95);
+            background: rgba(12, 8, 25, 0.92);
+            backdrop-filter: blur(12px);
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            color: white;
             z-index: 100;
             transition: opacity 1s ease-out, visibility 1s;
         }
@@ -45,47 +48,63 @@
         }
 
         h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #ffe066, #ffb300, #ffa000);
+            font-family: 'Fredoka', cursive, sans-serif;
+            font-size: 3.8rem;
+            margin-bottom: 0.8rem;
+            color: #ffdc34;
+            background: linear-gradient(180deg, #fff7ad 0%, #ffdc34 45%, #ffb703 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px rgba(255, 200, 0, 0.5);
+            filter: drop-shadow(0 6px 0 #ff6b81) drop-shadow(0 10px 20px rgba(255, 107, 129, 0.4));
             text-align: center;
             font-weight: 800;
+            letter-spacing: 1px;
         }
 
         p {
-            color: #fff1b8;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            color: #ffe082;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             margin-bottom: 2.5rem;
             text-align: center;
             line-height: 1.6;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 224, 130, 0.35);
         }
 
         #start-btn {
-            padding: 16px 50px;
-            font-size: 16px;
+            font-family: 'Fredoka', sans-serif;
+            padding: 18px 56px;
+            font-size: 18px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            background: transparent;
-            color: #ffd700;
-            border: 2px solid #ffd700;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #fff176 0%, #ffca28 50%, #ffa000 100%);
+            color: #4a2400;
+            border: 4px solid #ffffff;
             border-radius: 50px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             overflow: hidden;
             z-index: 1;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 8px 0 #e65100, 0 15px 30px rgba(230, 81, 0, 0.4);
         }
 
         #start-btn:hover {
-            background: #ffd700;
-            color: #1a1000;
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
-            transform: scale(1.05);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 0 #e65100, 0 20px 35px rgba(230, 81, 0, 0.5);
+            background: linear-gradient(180deg, #ffff8d 0%, #ffd54f 50%, #ffb300 100%);
+        }
+
+        #start-btn:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 4px 0 #e65100, 0 8px 15px rgba(230, 81, 0, 0.3);
         }
 
         /* ================= MODAL POPUP (LAYOUT BARU) ================= */
@@ -95,7 +114,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 10, 3, 0.95);
+            background: rgba(12, 8, 25, 0.94);
             backdrop-filter: blur(15px);
             display: flex;
             justify-content: center;
@@ -118,10 +137,10 @@
             height: 70%;
             display: flex;
             flex-direction: row;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            box-shadow: 0 0 50px rgba(255, 193, 7, 0.25);
+            background: #ffffff;
+            border-radius: 28px;
+            border: 4px solid #ffe082;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             overflow: hidden;
             transform: scale(0.9);
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -156,28 +175,29 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: rgba(45, 32, 10, 0.7);
-            border-left: 1px solid rgba(255, 215, 0, 0.15);
+            background: #fffdf5;
+            border-left: 3px dashed #ffe082;
         }
 
         #modal-desc {
-            color: #fff3c4;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
+            color: #3e2723;
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
             line-height: 1.6;
             white-space: pre-wrap;
-            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
         }
 
         /* Kursor Ketik */
         #cursor {
             display: inline-block;
-            width: 2px;
+            width: 3px;
             height: 1.2em;
-            background-color: #ffd700;
+            background-color: #ff9800;
             animation: blink 1s infinite;
             vertical-align: middle;
-            margin-left: 2px;
+            margin-left: 3px;
+            border-radius: 2px;
         }
 
         @keyframes blink {
@@ -190,63 +210,149 @@
             position: absolute;
             top: 20px;
             right: 20px;
-            width: 40px;
-            height: 40px;
-            background: #ff9f43;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #ff6b81, #ff4757);
             color: white;
-            border: 2px solid white;
+            border: 3px solid white;
             border-radius: 50%;
-            font-size: 18px;
+            font-size: 20px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.2s;
             z-index: 1002;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
         }
 
         #close-btn:hover {
-            background: #ffb142;
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
             transform: scale(1.1) rotate(90deg);
         }
 
-        /* Responsif untuk HP (Jadi Atas-Bawah) */
-        @media (max-width: 768px) {
-            #modal-content {
-                flex-direction: column;
-                width: 90%;
-                height: 85%;
-            }
-            .modal-left { flex: 1.5; }
-            .modal-right { 
-                flex: 1; 
-                padding: 20px; 
-                justify-content: flex-start;
-                overflow-y: auto;
-            }
-            #modal-desc { font-size: 0.9rem; }
-        }
-
-        /* ================= HUD ================= */
+        /* ================= HUD & MOBILE OPTIMIZATIONS ================= */
         #ui-layer {
             position: absolute;
-            bottom: 40px;
+            bottom: 25px;
             left: 50%;
             transform: translateX(-50%);
             pointer-events: none;
             text-align: center;
             opacity: 0;
             transition: opacity 1s;
+            background: rgba(20, 12, 40, 0.88);
+            padding: 12px 28px;
+            border-radius: 40px;
+            border: 2px solid #ffca28;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 50;
+            width: auto;
+            max-width: 90vw;
+            box-sizing: border-box;
         }
 
         .hud-text {
-            color: #ffe899;
-            font-size: 14px;
+            font-family: 'Fredoka', sans-serif;
+            color: #ffe082;
+            font-size: 15px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 5px 0;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+            letter-spacing: 1px;
+            margin: 3px 0;
+        }
+
+        .hud-btn {
+            margin-top: 8px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(180deg, #fff176 0%, #ffca28 50%, #ffa000 100%);
+            color: #4a2400;
+            border: 2px solid #ffffff;
+            border-radius: 25px;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 4px 12px rgba(230, 81, 0, 0.4);
+            display: inline-block;
+            transition: transform 0.2s, background 0.2s;
+            touch-action: manipulation;
+        }
+
+        .hud-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Responsif untuk HP / Mobile */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+                padding: 0 12px;
+            }
+            
+            p {
+                font-size: 1.05rem;
+                padding: 10px 18px;
+                margin-bottom: 1.8rem;
+                width: 85%;
+                box-sizing: border-box;
+            }
+
+            #start-btn {
+                padding: 16px 40px;
+                font-size: 16px;
+                width: 85%;
+                max-width: 280px;
+            }
+
+            #ui-layer {
+                bottom: 16px;
+                width: 92%;
+                padding: 10px 16px;
+            }
+
+            .hud-text {
+                font-size: 12px;
+                letter-spacing: 0.5px;
+            }
+
+            #modal-content {
+                flex-direction: column;
+                width: 92%;
+                height: 85%;
+                border-radius: 22px;
+            }
+
+            .modal-left {
+                flex: 1.2;
+                max-height: 50vh;
+            }
+
+            .modal-right { 
+                flex: 1; 
+                padding: 20px 24px; 
+                justify-content: flex-start;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                border-left: none;
+                border-top: 3px dashed #ffe082;
+            }
+
+            #modal-desc { 
+                font-size: 1rem; 
+            }
+
+            #close-btn {
+                top: 10px;
+                right: 10px;
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+                touch-action: manipulation;
+            }
         }
 
     </style>
@@ -277,7 +383,8 @@
 
     <div id="ui-layer">
         <div class="hud-text">✨ Jelajahi Kenangan Sebelum 18 Tahun ✨</div>
-        <div class="hud-text" style="font-size: 10px; opacity: 0.7;">Klik foto atau video untuk memperbesar</div>
+        <div class="hud-text" style="font-size: 11px; opacity: 0.8; margin-top: 2px;">Ketuk foto dengan jari atau tekan tombol di bawah:</div>
+        <button id="random-btn" class="hud-btn">🎲 Buka Kenangan Acak</button>
     </div>
 
     <audio id="music" loop>
@@ -375,23 +482,23 @@
             canvas.width = 1024; canvas.height = 512;
             const ctx = canvas.getContext('2d');
             
-            // Smooth golden planetary gradient from top to bottom
+            // Cheerful bright sunny planet gradient
             const grd = ctx.createLinearGradient(0, 0, 0, 512);
-            grd.addColorStop(0, '#fffde7');  // Cream gold top
-            grd.addColorStop(0.2, '#ffe082'); // Warm amber gold
-            grd.addColorStop(0.5, '#ffd54f'); // Radiant gold
-            grd.addColorStop(0.8, '#ffb300'); // Deep warm honey
-            grd.addColorStop(1, '#ffa000');   // Rich amber bottom
+            grd.addColorStop(0, '#fffde7');   // Cream gold top
+            grd.addColorStop(0.25, '#fff176'); // Bright sunny yellow
+            grd.addColorStop(0.5, '#ffd54f');  // Rich golden yellow
+            grd.addColorStop(0.75, '#ffb300'); // Warm honey orange
+            grd.addColorStop(1, '#ff9800');    // Vibrant sunny orange
             ctx.fillStyle = grd;
             ctx.fillRect(0, 0, 1024, 512);
 
-            // Add smooth atmospheric cloud bands with soft golden alpha gradients
-            for (let i = 0; i < 20; i++) {
+            // Add smooth cheerful cloud bands & star sparkles
+            for (let i = 0; i < 18; i++) {
                 const y = Math.random() * 512;
                 const height = 15 + Math.random() * 45;
                 const bandGrd = ctx.createLinearGradient(0, y, 0, y + height);
                 bandGrd.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                bandGrd.addColorStop(0.5, `rgba(255, 248, 220, ${0.08 + Math.random() * 0.12})`);
+                bandGrd.addColorStop(0.5, `rgba(255, 255, 255, ${0.12 + Math.random() * 0.15})`);
                 bandGrd.addColorStop(1, 'rgba(255, 255, 255, 0)');
                 ctx.fillStyle = bandGrd;
                 ctx.fillRect(0, y, 1024, height);
@@ -404,9 +511,9 @@
             canvas.width = 64; canvas.height = 64;
             const ctx = canvas.getContext('2d');
             const grd = ctx.createRadialGradient(32, 32, 0, 32, 32, 30);
-            grd.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grd.addColorStop(0.3, 'rgba(255, 235, 170, 0.8)');
-            grd.addColorStop(0.7, 'rgba(255, 180, 50, 0.25)');
+            grd.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+            grd.addColorStop(0.3, 'rgba(255, 220, 100, 0.5)');
+            grd.addColorStop(0.7, 'rgba(255, 128, 171, 0.2)');
             grd.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = grd;
             ctx.fillRect(0, 0, 64, 64);
@@ -418,17 +525,18 @@
             canvas.width = 256; canvas.height = 256;
             const ctx = canvas.getContext('2d');
             
-            // Soft glowing warm dark card background
-            ctx.fillStyle = 'rgba(50, 38, 12, 0.88)';
-            drawRoundRect(ctx, 8, 8, 240, 240, 20);
+            // Soft white polaroid card background
+            ctx.fillStyle = '#ffffff';
+            drawRoundRect(ctx, 8, 8, 240, 240, 22);
             ctx.fill();
             
-            ctx.strokeStyle = 'rgba(255, 215, 0, 0.85)';
-            ctx.lineWidth = 4;
+            // Cute border
+            ctx.strokeStyle = '#ffd54f';
+            ctx.lineWidth = 6;
             ctx.stroke();
 
             // Star icon in center
-            ctx.fillStyle = '#ffd700';
+            ctx.fillStyle = '#ffb300';
             ctx.font = '54px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -442,7 +550,7 @@
         // ==========================================
         function init() {
             scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x181003, 0.01);
+            scene.fog = new THREE.FogExp2(0x0c081d, 0.007);
 
             camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
             camera.position.set(0, 20, 55);
@@ -452,7 +560,7 @@
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.toneMapping = THREE.ReinhardToneMapping;
             renderer.outputEncoding = THREE.sRGBEncoding;
-            renderer.setClearColor(0x100a02, 1);
+            renderer.setClearColor(0x0c081d, 1);
             document.getElementById('canvas-container').appendChild(renderer.domElement);
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -463,14 +571,14 @@
             controls.autoRotate = true;
             controls.autoRotateSpeed = 0.8; 
 
-            const ambientLight = new THREE.AmbientLight(0xfff8dc, 0.85);
+            const ambientLight = new THREE.AmbientLight(0xfff8dc, 0.9);
             scene.add(ambientLight);
 
             const sunLight = new THREE.DirectionalLight(0xfff5cc, 1.6);
             sunLight.position.set(20, 20, 10);
             scene.add(sunLight);
 
-            const rimLight = new THREE.PointLight(0xffaa00, 2.5, 80);
+            const rimLight = new THREE.PointLight(0xffb703, 2.5, 80);
             rimLight.position.set(-20, 10, -30);
             scene.add(rimLight);
 
@@ -489,6 +597,8 @@
 
             window.addEventListener('mousemove', onMouseMove, false);
             window.addEventListener('click', onMouseClick, false);
+            window.addEventListener('touchstart', onTouchStart, { passive: true });
+            window.addEventListener('touchend', onTouchEnd, false);
             window.addEventListener('resize', onWindowResize, false);
 
             animate();
@@ -515,9 +625,9 @@
 
             const glowGeo = new THREE.SphereGeometry(config.planetSize + 1.2, 64, 64);
             const glowMat = new THREE.MeshBasicMaterial({
-                color: 0xffc107, 
+                color: 0xffca28, 
                 transparent: true,
-                opacity: 0.22,
+                opacity: 0.25,
                 side: THREE.BackSide,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
@@ -584,16 +694,16 @@
         function createOrbitLines() {
             orbitLines = new THREE.Group();
             const radii = [config.ringRadiusInner, (config.ringRadiusInner + config.ringRadiusOuter)/2, config.ringRadiusOuter];
+            const colors = [0xff80ab, 0xffca28, 0x80deea]; // Pastel Pink, Yellow, Cyan
             
-            radii.forEach(r => {
+            radii.forEach((r, idx) => {
                 const curve = new THREE.EllipseCurve(0, 0, r, r, 0, 2 * Math.PI, false, 0);
                 const points = curve.getPoints(256);
                 const geometry = new THREE.BufferGeometry().setFromPoints(points);
                 const material = new THREE.LineBasicMaterial({ 
-                    color: 0xffd700, 
+                    color: colors[idx % colors.length], 
                     transparent: true, 
-                    opacity: 0.25,
-                    blending: THREE.AdditiveBlending,
+                    opacity: 0.35,
                     depthWrite: false
                 });
                 const line = new THREE.Line(geometry, material);
@@ -624,7 +734,7 @@
                 size: 0.7,
                 map: createSoftParticleTexture(),
                 transparent: true,
-                opacity: 0.85,
+                opacity: 0.75,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false,
                 color: 0xffffff
@@ -640,7 +750,7 @@
             geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
             const material = new THREE.LineBasicMaterial({
-                color: 0xffecb3,
+                color: 0xffca28,
                 transparent: true,
                 opacity: 0,
                 blending: THREE.AdditiveBlending,
@@ -703,27 +813,28 @@
         }
 
         function createNebulaClouds() {
-            const count = 70;
+            const count = 75;
             const geometry = new THREE.BufferGeometry();
             const positions = [];
             const colors = [];
 
             const palette = [
-                new THREE.Color(0xffd700), // Gold
-                new THREE.Color(0xffaa00), // Amber
-                new THREE.Color(0xff8c00), // Dark Orange Gold
-                new THREE.Color(0xffe066)  // Light Golden Yellow
+                new THREE.Color(0xffd54f), // Soft Yellow
+                new THREE.Color(0xff80ab), // Soft Pink
+                new THREE.Color(0x80deea), // Soft Cyan
+                new THREE.Color(0xb9f6ca), // Soft Mint
+                new THREE.Color(0xe1bee7)  // Soft Lavender
             ];
 
             for (let i = 0; i < count; i++) {
                 const theta = Math.random() * Math.PI * 2;
                 const phi = (Math.random() - 0.5) * Math.PI;
-                const r = 40 + Math.random() * 70;
+                const r = 35 + Math.random() * 75;
 
                 positions.push(
                     r * Math.cos(phi) * Math.cos(theta),
                     r * Math.sin(phi),
-                    r * Math.cos(phi) * Math.sin(theta) - 20
+                    r * Math.cos(phi) * Math.sin(theta) - 15
                 );
 
                 const c = palette[Math.floor(Math.random() * palette.length)];
@@ -734,10 +845,10 @@
             geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
             const material = new THREE.PointsMaterial({
-                size: 45,
+                size: 22,
                 map: createSoftParticleTexture(),
                 transparent: true,
-                opacity: 0.12,
+                opacity: 0.2,
                 vertexColors: true,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
@@ -815,6 +926,44 @@
             if (INTERSECTED) {
                 // PASSING DATA KE MODAL (URL & DESC)
                 openModal(INTERSECTED.userData.url, INTERSECTED.userData.desc);
+            }
+        }
+
+        // TOUCH HANDLER UNTUK HP / TOUCHSCREEN
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartTime = 0;
+
+        function onTouchStart(event) {
+            if (event.touches.length === 1) {
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+                touchStartTime = Date.now();
+            }
+        }
+
+        function onTouchEnd(event) {
+            if (isModalOpen || !ringGroup) return;
+            if (event.changedTouches.length === 1) {
+                const dx = event.changedTouches[0].clientX - touchStartX;
+                const dy = event.changedTouches[0].clientY - touchStartY;
+                const duration = Date.now() - touchStartTime;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                // Jika pergeseran jari kecil (< 15px) & cepat (< 350ms), anggap sebagai TAP JARI!
+                if (dist < 15 && duration < 350) {
+                    const touch = event.changedTouches[0];
+                    mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
+                    mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+
+                    raycaster.setFromCamera(mouse, camera);
+                    const intersects = raycaster.intersectObjects(ringGroup.children);
+
+                    if (intersects.length > 0) {
+                        const targetObj = intersects[0].object;
+                        openModal(targetObj.userData.url, targetObj.userData.desc);
+                    }
+                }
             }
         }
 
@@ -910,6 +1059,19 @@
             // Klik di luar konten (di background gelap) akan menutup modal
             if (e.target === modal) closeModal();
         });
+
+        const randomBtn = document.getElementById('random-btn');
+        if (randomBtn) {
+            randomBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isModalOpen || !ringGroup || ringGroup.children.length === 0) return;
+                const randomIndex = Math.floor(Math.random() * ringGroup.children.length);
+                const targetObj = ringGroup.children[randomIndex];
+                if (targetObj && targetObj.userData) {
+                    openModal(targetObj.userData.url, targetObj.userData.desc);
+                }
+            });
+        }
 
         // ==========================================
         // START APP
