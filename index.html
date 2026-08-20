@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyUniverss - S'Memoriezzz</title>
+    <style>
+        /* ================= RESET & BASE ================= */
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #3d2b08 0%, #1c1303 50%, #050300 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100vh;
+            display: block;
+            outline: none;
+        }
+
+        /* ================= UI OVERLAY ================= */
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 14, 4, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            z-index: 100;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ffe066, #ffb300, #ffa000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 200, 0, 0.5);
+            text-align: center;
+            font-weight: 800;
+        }
+
+        p {
+            color: #fff1b8;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        #start-btn {
+            padding: 16px 50px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        #start-btn:hover {
+            background: #ffd700;
+            color: #1a1000;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* ================= MODAL POPUP (LAYOUT BARU) ================= */
+        #photo-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 10, 3, 0.95);
+            backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+
+        #photo-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Container Flexbox Kiri-Kanan */
+        #modal-content {
+            position: relative;
+            width: 80%;
+            height: 70%;
+            display: flex;
+            flex-direction: row;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 50px rgba(255, 193, 7, 0.25);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #photo-modal.active #modal-content {
+            transform: scale(1);
+        }
+
+        /* BAGIAN KIRI: MEDIA (FOTO/VIDEO) */
+        .modal-left {
+            flex: 2;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #modal-img, #modal-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* BAGIAN KANAN: TEXT DESCRIPTION */
+        .modal-right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(45, 32, 10, 0.7);
+            border-left: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        #modal-desc {
+            color: #fff3c4;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Kursor Ketik */
+        #cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #ffd700;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Tombol Close */
+        #close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #ff9f43;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 1002;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #close-btn:hover {
+            background: #ffb142;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Responsif untuk HP (Jadi Atas-Bawah) */
+        @media (max-width: 768px) {
+            #modal-content {
+                flex-direction: column;
+                width: 90%;
+                height: 85%;
+            }
+            .modal-left { flex: 1.5; }
+            .modal-right { 
+                flex: 1; 
+                padding: 20px; 
+                justify-content: flex-start;
+                overflow-y: auto;
+            }
+            #modal-desc { font-size: 0.9rem; }
+        }
+
+        /* ================= HUD ================= */
+        #ui-layer {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .hud-text {
+            color: #ffe899;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 5px 0;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h1>Welcome to My Universe 🪐</h1>
+        <p>Selamat datang di orbit kecil, Kak Saviraaa! ✨<br>Siap-siap terbang keliling kenangan ya~ 🚀</p>
+        <button id="start-btn">Masuk Semesta</button>
+    </div>
+
+    <div id="photo-modal">
+        <div id="modal-content">
+            <div class="modal-left">
+                <img id="modal-img" src="" alt="Memory">
+                <video id="modal-video" controls style="display: none;"></video>
+            </div>
+            
+            <div class="modal-right">
+                <button id="close-btn">✕</button>
+                <div id="text-container">
+                    <span id="modal-desc"></span><span id="cursor"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ui-layer">
+        <div class="hud-text">✨ Jelajahi Kenangan Sebelum 18 Tahun ✨</div>
+        <div class="hud-text" style="font-size: 10px; opacity: 0.7;">Klik foto atau video untuk memperbesar</div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="assets/sound/soundtract2.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION (SETTINGS)
+        // ==========================================
+        
+        // UPDATE: Data sekarang berupa object agar bisa ada deskripsinya
+        const config = {
+            photos: [
+                { url: 'assets/image/myUnivers/1.jpeg', desc: "wowww ini foto kapann yahh, tp seruu dehh inii" },
+                { url: 'assets/image/myUnivers/2.jpeg', desc: "wkwkwkwk seruu bangetttt, pertamaa kalo photobooth dan bocengg saviraa dehh sepertinyaa wwkwkwk" },
+                { url: 'assets/image/myUnivers/3.jpeg', desc: "firsttimee kitaa ke kuningann, ceritanya savira lagi kangen sama desaa cikasooo, ingett gakkkk" },
+                { url: 'assets/image/myUnivers/4.jpeg', desc: "wowwww, inii seruuu sihhh... sayaa main ke jakartaaa dan bisa bertemuu sama saviraaaa, pertama kali kenal sama sesha jugaa wkwk... palingg seruuu ketaman literassiiiii, DANNNNN SAYAAA TERJEBAKK DIJAKARTAAAA😂😂😂" },
+                { url: 'assets/image/myUnivers/5.jpeg', desc: "emmmmmmm🫣" },
+                { url: 'assets/image/myUnivers/6.jpeg', desc: "okehhhh, kangenn momenn kayaa gini lagii tauuuu ajnxajscnajn" },
+                { url: 'assets/image/myUnivers/7.jpeg', desc: "xixixixi" },
+                { url: 'assets/image/myUnivers/8.jpeg', desc: "ingetttt gakk foto inii, kitaa main di kebun binatangggg" },
+                { url: 'assets/image/myUnivers/9.jpeg', desc: "upssss, katanyaaa firstime mainn PS🤭... tp jagooo sihhh inii mahhh. TP HARUSSS MAIN LAGIII BIAR MAKINN JAGOOO, nantii saya ajarinnnn😎" },
+                { url: 'assets/image/myUnivers/10.jpeg', desc: "ehhh lcuuu bangettt deh inii... kambing nyaaa😁" },
+                { url: 'assets/image/myUnivers/11.jpeg', desc: "SERUUU YAHHH DILIAT DARI MUKANYAAAAAA!!" },
+                { url: 'assets/image/myUnivers/12.jpeg', desc: "wahhh inii fotoo penutupan di hari ituu yahhh, kitaa sampe malemm bangett yaa btw. tp rasanya kaya baru 1 jamm waktu ituu... TP ITU PERTAMA KALI SAYA BAWA MOBILL JUGAAA XIXIX" },
+                { url: 'assets/image/myUnivers/13.jpeg', desc: "EHh katanyaaa dibelakangg adaa elfann yahhh🤔" },
+                { url: 'assets/image/myUnivers/14.jpeg', desc: "wkwkwkw inii gatau kenapaa masukk, tp lcuuu ajaaa... ini kita lagi nonton film dehh kayaknya yaaaa" },
+                { url: 'assets/image/myUnivers/15.jpeg', desc: "WOWWWW... fotoo ini lagiii🫠, ujan2 ituuu... seruuu yaaa🫠" },
+                { url: 'assets/image/myUnivers/16.jpeg', desc: "upsss.... 👀" },
+                { url: 'assets/image/myUnivers/17.jpeg', desc: "nemuuu cweee di gramediaaaaa wkwkwkwk, lagii nyarii buku About US dehh dia kayaknyaaa wkwkwk" },
+                { url: 'assets/image/myUnivers/18.jpeg', desc: "maasyallahhh, kayakkk bapa2 ajaaa kumisannn wkwkw" },
+                { url: 'assets/image/myUnivers/19.jpeg', desc: "HAIIIIII, kokkk bajunyaaa bisaaa samaannn???🤔" },
+                { url: 'assets/image/myUnivers/20.jpeg', desc: "wkwkwkwkkw seruuu bangettt dehhh, abisss ke GM kitaa photobooth" },
+                { url: 'assets/image/myUnivers/21.jpeg', desc: "ehhh inii fotoo gabener bangettt dehh wkwkwkkw, tp bagussss kenangannyaaa" },
+                { url: 'assets/image/myUnivers/22.jpeg', desc: "maasyallahhhhh, inii sayaa bersyukurr bangettt saviraaa mau makee ciputt jasnxasnajnx... sayaa masihh sukaa nungguu setiap pagiii laporan iniiii🤩... ditunggu laporannyaaa kakkk saviraaaa" },
+                { url: 'assets/image/myUnivers/25.jpeg', desc: "YEYYY Akhiarrnyaaa kitaaa bisa maskerannn barenggg, walaupunnn masihh bedaa kotaaa😌, tp ttp seruuuuuuuuuuuuuu" },
+                { url: 'assets/image/myUnivers/28.jpeg', desc: "wkwkkw inii gatauuu kenpaaa masukkk, cmn inii harganyaa malahhh bangettt😭😭" },
+                { url: 'assets/image/myUnivers/29.jpeg', desc: "nihhhhh yang lagii makann basooo ituuu wwkkwwk, basonya mahall lagiii wkwkwk" },
+                { url: 'assets/image/myUnivers/30.jpeg', desc: "okehhh, firstimeee di hennahhh sama saviraaaa, asikk bangetttt... gambarannya baguss lagiii, jadi pengen hennahh lagiiii ehhehe" },
+                { url: 'assets/image/myUnivers/31.jpeg', desc: "ciiiiisssss.... sebelum kita naikk perahuu makannn duluuuuu wkwk" },
+                { url: 'assets/image/myUnivers/32.jpeg', desc: "wkwkwkwkw🫣😁" },
+                { url: 'assets/image/myUnivers/33.jpeg', desc: "Maasyallahhhh, abiss olahhh ragaaa... sehatt trsss kakk saviraaaa, next kitaa naik sepedahh barenggg sambil belii buburrr pagi pagiii" },
+                // VIDEO
+                { url: 'assets/image/myUnivers/vid23.mp4', desc: "🎥 VIDEO MEMORY:\n\nKWKWKW inii video randommm ajaaa" },
+                { url: 'assets/image/myUnivers/vid24.mp4', desc: "🎥 VIDEO MEMORY:\n\n kereseruannn vlogg saviraa dan monaaaa, seruu dehhh jdii kaya pengen ada didalamm vlogg nyaaaa" },
+                { url: 'assets/image/myUnivers/vid26.mp4', desc: "🎥 VIDEO MEMORY:\n\nFirst VLOGGG GUYSSSS, nexttt kitaaa kemanaa lagiii yahh savvv, carii experinceee baruuu" },
+                { url: 'assets/image/myUnivers/vid27.mp4', desc: "🎥 VIDEO MEMORY:\n\nNIHHH SAVVV WKWKWKWK, harusss ingett motivasii dari pak adeeee, dengerr yahhhh wkwkwk, ilmu mahalll iniii" },
+            ],
+            // UPDATE: Planet lebih besar, foto lebih kecil tapi banyak
+            photoCount: 140,      
+            photoSize: 0.9,       
+            hoverScale: 2.2,      
+            ringRadiusInner: 16,  
+            ringRadiusOuter: 32,  
+            planetSize: 10        
+        };
+
+        // VARIABLES
+        let scene, camera, renderer, controls;
+        let planetMesh, ringGroup, starSystem, orbitLines;
+        let shootingStars = []; 
+        let raycaster, mouse;
+        let INTERSECTED = null;
+        let isModalOpen = false;
+        
+        // Variable untuk typewriter
+        let typeInterval;
+
+        // ==========================================
+        // TEXTURE & GRAPHICS HELPERS
+        // ==========================================
+        
+        function drawRoundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function createGoldenPlanetTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            
+            // Smooth golden planetary gradient from top to bottom
+            const grd = ctx.createLinearGradient(0, 0, 0, 512);
+            grd.addColorStop(0, '#fffde7');  // Cream gold top
+            grd.addColorStop(0.2, '#ffe082'); // Warm amber gold
+            grd.addColorStop(0.5, '#ffd54f'); // Radiant gold
+            grd.addColorStop(0.8, '#ffb300'); // Deep warm honey
+            grd.addColorStop(1, '#ffa000');   // Rich amber bottom
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, 1024, 512);
+
+            // Add smooth atmospheric cloud bands with soft golden alpha gradients
+            for (let i = 0; i < 20; i++) {
+                const y = Math.random() * 512;
+                const height = 15 + Math.random() * 45;
+                const bandGrd = ctx.createLinearGradient(0, y, 0, y + height);
+                bandGrd.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                bandGrd.addColorStop(0.5, `rgba(255, 248, 220, ${0.08 + Math.random() * 0.12})`);
+                bandGrd.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = bandGrd;
+                ctx.fillRect(0, y, 1024, height);
+            }
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createSoftParticleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64; canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grd = ctx.createRadialGradient(32, 32, 0, 32, 32, 30);
+            grd.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grd.addColorStop(0.3, 'rgba(255, 235, 170, 0.8)');
+            grd.addColorStop(0.7, 'rgba(255, 180, 50, 0.25)');
+            grd.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, 64, 64);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createDefaultCardTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256; canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+            
+            // Soft glowing warm dark card background
+            ctx.fillStyle = 'rgba(50, 38, 12, 0.88)';
+            drawRoundRect(ctx, 8, 8, 240, 240, 20);
+            ctx.fill();
+            
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.85)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // Star icon in center
+            ctx.fillStyle = '#ffd700';
+            ctx.font = '54px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨', 128, 128);
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        function init() {
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x181003, 0.01);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 20, 55);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ReinhardToneMapping;
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.setClearColor(0x100a02, 1);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.minDistance = 25;
+            controls.maxDistance = 90;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 0.8; 
+
+            const ambientLight = new THREE.AmbientLight(0xfff8dc, 0.85);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.DirectionalLight(0xfff5cc, 1.6);
+            sunLight.position.set(20, 20, 10);
+            scene.add(sunLight);
+
+            const rimLight = new THREE.PointLight(0xffaa00, 2.5, 80);
+            rimLight.position.set(-20, 10, -30);
+            scene.add(rimLight);
+
+            createPlanet();
+            createSpaceRing();
+            createOrbitLines(); 
+            createStars();
+            createNebulaClouds(); 
+            
+            for(let i = 0; i < 4; i++) {
+                shootingStars.push(createShootingStar());
+            }
+
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            window.addEventListener('mousemove', onMouseMove, false);
+            window.addEventListener('click', onMouseClick, false);
+            window.addEventListener('resize', onWindowResize, false);
+
+            animate();
+        }
+
+        // ==========================================
+        // OBJECT CREATION
+        // ==========================================
+
+        function createPlanet() {
+            const geometry = new THREE.SphereGeometry(config.planetSize, 64, 64);
+            const material = new THREE.MeshPhysicalMaterial({
+                map: createGoldenPlanetTexture(),
+                color: 0xffffff,
+                emissive: 0x3d2700, 
+                emissiveIntensity: 0.35,
+                roughness: 0.25,
+                metalness: 0.15,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1
+            });
+            planetMesh = new THREE.Mesh(geometry, material);
+            scene.add(planetMesh);
+
+            const glowGeo = new THREE.SphereGeometry(config.planetSize + 1.2, 64, 64);
+            const glowMat = new THREE.MeshBasicMaterial({
+                color: 0xffc107, 
+                transparent: true,
+                opacity: 0.22,
+                side: THREE.BackSide,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const atmosphere = new THREE.Mesh(glowGeo, glowMat);
+            scene.add(atmosphere);
+        }
+
+        function createSpaceRing() {
+            ringGroup = new THREE.Group();
+            const textureLoader = new THREE.TextureLoader();
+            const planeGeo = new THREE.PlaneGeometry(1, 1);
+            const defaultTexture = createDefaultCardTexture();
+
+            for (let i = 0; i < config.photoCount; i++) {
+                const data = config.photos[i % config.photos.length];
+                const imgUrl = data.url;
+                
+                const material = new THREE.MeshBasicMaterial({ 
+                    map: defaultTexture,
+                    side: THREE.DoubleSide,
+                    transparent: true
+                });
+
+                const mesh = new THREE.Mesh(planeGeo, material);
+                
+                textureLoader.load(imgUrl, (tex) => {
+                    mesh.material.map = tex;
+                    mesh.material.needsUpdate = true;
+                }, undefined, (err) => {
+                    // keeps defaultTexture gracefully
+                });
+
+                const angle = Math.random() * Math.PI * 2;
+                const radius = config.ringRadiusInner + Math.random() * (config.ringRadiusOuter - config.ringRadiusInner);
+                
+                mesh.position.set(
+                    Math.cos(angle) * radius,
+                    (Math.random() - 0.5) * 4, 
+                    Math.sin(angle) * radius
+                );
+
+                mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+                
+                const s = config.photoSize + (Math.random() * 0.5);
+                mesh.scale.set(s, s, s);
+
+                mesh.userData = { 
+                    originalScale: s, 
+                    url: imgUrl,
+                    desc: data.desc,
+                    floatOffset: Math.random() * 100
+                };
+
+                mesh.lookAt(0,0,0);
+                ringGroup.add(mesh);
+            }
+            
+            ringGroup.rotation.x = 0.2;
+            ringGroup.rotation.z = 0.1;
+            scene.add(ringGroup);
+        }
+
+        function createOrbitLines() {
+            orbitLines = new THREE.Group();
+            const radii = [config.ringRadiusInner, (config.ringRadiusInner + config.ringRadiusOuter)/2, config.ringRadiusOuter];
+            
+            radii.forEach(r => {
+                const curve = new THREE.EllipseCurve(0, 0, r, r, 0, 2 * Math.PI, false, 0);
+                const points = curve.getPoints(256);
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffd700, 
+                    transparent: true, 
+                    opacity: 0.25,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const line = new THREE.Line(geometry, material);
+                line.rotation.x = Math.PI / 2;
+                orbitLines.add(line);
+            });
+
+            orbitLines.rotation.x = 0.2;
+            orbitLines.rotation.z = 0.1;
+            scene.add(orbitLines);
+        }
+
+        function createStars() {
+            const geometry = new THREE.BufferGeometry();
+            const count = 2500;
+            const pos = [];
+            const sizes = [];
+
+            for(let i=0; i<count; i++) {
+                pos.push((Math.random()-0.5)*300, (Math.random()-0.5)*300, (Math.random()-0.5)*300);
+                sizes.push(Math.random());
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1)); 
+
+            const material = new THREE.PointsMaterial({
+                size: 0.7,
+                map: createSoftParticleTexture(),
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                color: 0xffffff
+            });
+
+            starSystem = new THREE.Points(geometry, material);
+            scene.add(starSystem);
+        }
+
+        function createShootingStar() {
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(6);
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const material = new THREE.LineBasicMaterial({
+                color: 0xffecb3,
+                transparent: true,
+                opacity: 0,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const line = new THREE.Line(geometry, material);
+            resetShootingStar(line);
+            scene.add(line);
+            return line;
+        }
+
+        function resetShootingStar(star) {
+            const x = -90 + Math.random() * 60;
+            const y = 15 + Math.random() * 35;
+            const z = -20 + (Math.random() - 0.5) * 40;
+            const length = 10 + Math.random() * 12;
+
+            star.userData = {
+                x: x, y: y, z: z,
+                dx: 1.2,
+                dy: -0.5,
+                dz: 0.2,
+                speed: 1.0 + Math.random() * 1.2,
+                length: length,
+                life: 0,
+                maxLife: 60 + Math.random() * 50
+            };
+            star.material.opacity = 0;
+        }
+
+        function updateShootingStar(star) {
+            const d = star.userData;
+            d.life++;
+            d.x += d.dx * d.speed;
+            d.y += d.dy * d.speed;
+            d.z += d.dz * d.speed;
+
+            const pos = star.geometry.attributes.position.array;
+            pos[0] = d.x;
+            pos[1] = d.y;
+            pos[2] = d.z;
+            pos[3] = d.x - d.dx * d.length;
+            pos[4] = d.y - d.dy * d.length;
+            pos[5] = d.z - d.dz * d.length;
+            star.geometry.attributes.position.needsUpdate = true;
+
+            const progress = d.life / d.maxLife;
+            if (progress < 0.2) {
+                star.material.opacity = (progress / 0.2) * 0.85;
+            } else if (progress > 0.7) {
+                star.material.opacity = ((1 - progress) / 0.3) * 0.85;
+            } else {
+                star.material.opacity = 0.85;
+            }
+
+            if (d.life >= d.maxLife || d.x > 100 || d.y < -50) {
+                resetShootingStar(star);
+            }
+        }
+
+        function createNebulaClouds() {
+            const count = 70;
+            const geometry = new THREE.BufferGeometry();
+            const positions = [];
+            const colors = [];
+
+            const palette = [
+                new THREE.Color(0xffd700), // Gold
+                new THREE.Color(0xffaa00), // Amber
+                new THREE.Color(0xff8c00), // Dark Orange Gold
+                new THREE.Color(0xffe066)  // Light Golden Yellow
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = (Math.random() - 0.5) * Math.PI;
+                const r = 40 + Math.random() * 70;
+
+                positions.push(
+                    r * Math.cos(phi) * Math.cos(theta),
+                    r * Math.sin(phi),
+                    r * Math.cos(phi) * Math.sin(theta) - 20
+                );
+
+                const c = palette[Math.floor(Math.random() * palette.length)];
+                colors.push(c.r, c.g, c.b);
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 45,
+                map: createSoftParticleTexture(),
+                transparent: true,
+                opacity: 0.12,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const nebula = new THREE.Points(geometry, material);
+            scene.add(nebula);
+        }
+
+        // ==========================================
+        // ANIMATION LOOP
+        // ==========================================
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = Date.now() * 0.001;
+
+            if (planetMesh) planetMesh.rotation.y += 0.001;
+            if (starSystem) starSystem.rotation.y += 0.0003;
+            
+            if (ringGroup && !isModalOpen) {
+                ringGroup.rotation.y -= 0.0005;
+                orbitLines.rotation.y -= 0.0005;
+
+                ringGroup.children.forEach(child => {
+                    if (child.userData) {
+                        child.position.y += Math.sin(time * 2 + child.userData.floatOffset) * 0.008;
+                    }
+                });
+            }
+
+            shootingStars.forEach(updateShootingStar);
+
+            if (!isModalOpen) {
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(ringGroup.children);
+
+                if (intersects.length > 0) {
+                    document.body.style.cursor = 'pointer';
+                    const object = intersects[0].object;
+
+                    if (INTERSECTED !== object) {
+                        if (INTERSECTED) resetObject(INTERSECTED);
+                        INTERSECTED = object;
+                        INTERSECTED.scale.set(config.hoverScale, config.hoverScale, config.hoverScale);
+                        INTERSECTED.material.color.set(0xffecb3); 
+                        INTERSECTED.lookAt(camera.position);
+                    }
+                } else {
+                    document.body.style.cursor = 'default';
+                    if (INTERSECTED) {
+                        resetObject(INTERSECTED);
+                        INTERSECTED = null;
+                    }
+                }
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function resetObject(obj) {
+            const original = obj.userData.originalScale;
+            obj.scale.set(original, original, original);
+            obj.material.color.set(0xffffff);
+            obj.lookAt(0, 0, 0);
+        }
+
+        function onMouseMove(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        }
+
+        function onMouseClick() {
+            if (isModalOpen) return;
+            if (INTERSECTED) {
+                // PASSING DATA KE MODAL (URL & DESC)
+                openModal(INTERSECTED.userData.url, INTERSECTED.userData.desc);
+            }
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // ==========================================
+        // MODAL HANDLER + TYPEWRITER + AUDIO LOGIC
+        // ==========================================
+        const modal = document.getElementById('photo-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalVideo = document.getElementById('modal-video');
+        const modalDesc = document.getElementById('modal-desc');
+        const closeBtn = document.getElementById('close-btn');
+        const bgMusic = document.getElementById('music');
+
+        // Fungsi Animasi Mengetik
+        function typeWriter(text) {
+            modalDesc.textContent = '';
+            clearInterval(typeInterval);
+            
+            let i = 0;
+            typeInterval = setInterval(() => {
+                if (i < text.length) {
+                    modalDesc.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeInterval);
+                }
+            }, 50); // Kecepatan ketik (makin kecil makin cepat)
+        }
+
+        function openModal(url, desc) {
+            isModalOpen = true;
+            modal.classList.add('active');
+            controls.enabled = false; 
+
+            // Jalankan animasi ketik
+            typeWriter(desc || "Kenangan indah yang tak terlupakan...");
+
+            // Logic untuk membedakan Video dan Foto + Audio Ducking
+            if (url.endsWith('.mp4') || url.endsWith('.webm')) {
+                modalImg.style.display = 'none';
+                modalVideo.style.display = 'block';
+                modalVideo.src = url;
+                
+                // AUDIO LOGIC: Video
+                bgMusic.volume = 0.1; // Kecilin musik background (40% dari 0.5)
+                modalVideo.volume = 1.0; // Suara video full
+                modalVideo.play();
+                
+            } else {
+                modalVideo.style.display = 'none';
+                modalVideo.pause();
+                modalImg.style.display = 'block';
+                modalImg.src = url;
+
+                // AUDIO LOGIC: Foto
+                bgMusic.volume = 0.5; // Kembalikan normal (atau tetap normal)
+            }
+        }
+
+        function closeModal() {
+            isModalOpen = false;
+            modal.classList.remove('active');
+            controls.enabled = true; 
+            
+            // Stop video dan bersihkan src
+            modalVideo.pause();
+            
+            // Kembalikan volume musik background ke normal
+            bgMusic.volume = 0.5;
+
+            setTimeout(() => { 
+                if(!isModalOpen) {
+                    modalImg.src = ""; 
+                    modalVideo.src = "";
+                    modalDesc.textContent = ""; // Clear text
+                    clearInterval(typeInterval); // Stop typing
+                }
+            }, 400);
+        }
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeModal();
+        });
+
+        modal.addEventListener('click', (e) => {
+            // Klik di luar konten (di background gelap) akan menutup modal
+            if (e.target === modal) closeModal();
+        });
+
+        // ==========================================
+        // START APP
+        // ==========================================
+        document.getElementById('start-btn').addEventListener('click', () => {
+            document.getElementById('overlay').classList.add('hidden');
+            document.getElementById('ui-layer').style.opacity = 1;
+            
+            bgMusic.volume = 0.5;
+            bgMusic.play().catch(console.error);
+            
+            init();
+        });
+
+    </script>
+</body>
+</html>
