@@ -668,8 +668,10 @@
 
         let loadedMediaSet = new Set();
         let loadedItemsCount = 0;
+        let isFullyLoaded = false;
 
         function updateLoadingProgress(url) {
+            if (isFullyLoaded) return;
             if (url && !loadedMediaSet.has(url)) {
                 loadedMediaSet.add(url);
                 loadedItemsCount++;
@@ -679,25 +681,44 @@
             
             const pBar = document.getElementById('progress-bar');
             const pStatus = document.getElementById('loading-status');
-            const startBtn = document.getElementById('start-btn');
-            const loaderBox = document.getElementById('loader-box');
 
             if (pBar) pBar.style.width = percent + '%';
             if (pStatus) pStatus.textContent = `Menyiapkan Kenangan... ${percent}%`;
 
             if (loadedItemsCount >= total || percent >= 100) {
-                if (renderer && scene && camera) {
-                    renderer.compile(scene, camera);
-                }
-                setTimeout(() => {
-                    if (loaderBox) loaderBox.style.display = 'none';
-                    if (startBtn) {
-                        startBtn.style.display = 'inline-block';
-                        startBtn.style.animation = 'fadeInUp 0.4s ease forwards';
-                    }
-                }, 350);
+                finishLoading();
             }
         }
+
+        function finishLoading() {
+            if (isFullyLoaded) return;
+            isFullyLoaded = true;
+
+            const pBar = document.getElementById('progress-bar');
+            const pStatus = document.getElementById('loading-status');
+            const startBtn = document.getElementById('start-btn');
+            const loaderBox = document.getElementById('loader-box');
+
+            if (pBar) pBar.style.width = '100%';
+            if (pStatus) pStatus.textContent = 'Semesta Kenangan Siap! ✨';
+
+            if (renderer && scene && camera) {
+                try { renderer.compile(scene, camera); } catch(e){}
+            }
+
+            setTimeout(() => {
+                if (loaderBox) loaderBox.style.display = 'none';
+                if (startBtn) {
+                    startBtn.style.display = 'inline-block';
+                    startBtn.style.animation = 'fadeInUp 0.4s ease forwards';
+                }
+            }, 300);
+        }
+
+        // Safety fallback timer: Max 2.5s loading so it NEVER hangs
+        setTimeout(() => {
+            finishLoading();
+        }, 2500);
 
         function createSpaceRing() {
             ringGroup = new THREE.Group();
@@ -1198,14 +1219,15 @@
         // ==========================================
         // START APP
         // ==========================================
+        // Jalankan init() langsung agar preloader & 3D scene ter-load di awal
+        init();
+
         document.getElementById('start-btn').addEventListener('click', () => {
             document.getElementById('overlay').classList.add('hidden');
             document.getElementById('ui-layer').style.opacity = 1;
             
             bgMusic.volume = 0.5;
             bgMusic.play().catch(console.error);
-            
-            init();
         });
 
     </script>
