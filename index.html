@@ -77,6 +77,47 @@
             border: 2px solid rgba(255, 224, 130, 0.35);
         }
 
+        #loader-box {
+            width: 85%;
+            max-width: 320px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        #progress-bar-container {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 224, 130, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b81, #ffca28, #48dbfb);
+            border-radius: 20px;
+            transition: width 0.25s ease;
+        }
+
+        #loading-status {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            color: #ffe082;
+            font-weight: 600;
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         #start-btn {
             font-family: 'Fredoka', sans-serif;
             padding: 18px 56px;
@@ -362,7 +403,15 @@
     <div id="overlay">
         <h1>Versailles Kelompok 6 🪐</h1>
         <p>Selamat datang di Galeri Kenangan MOKAKU UPI Cibiru! ✨<br>Sektor 1 Transform — Mari kenang kembali setiap perjalanan kita~ 🚀</p>
-        <button id="start-btn">Jelajahi Kenangan</button>
+        
+        <div id="loader-box">
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="loading-status">Menyiapkan Semesta Kenangan... 0%</div>
+        </div>
+
+        <button id="start-btn" style="display: none;">Jelajahi Kenangan</button>
     </div>
 
     <div id="photo-modal">
@@ -617,11 +666,77 @@
             scene.add(atmosphere);
         }
 
+        let loadedMediaSet = new Set();
+        let loadedItemsCount = 0;
+
+        function updateLoadingProgress(url) {
+            if (url && !loadedMediaSet.has(url)) {
+                loadedMediaSet.add(url);
+                loadedItemsCount++;
+            }
+            const total = config.photos.length;
+            const percent = Math.min(Math.round((loadedItemsCount / total) * 100), 100);
+            
+            const pBar = document.getElementById('progress-bar');
+            const pStatus = document.getElementById('loading-status');
+            const startBtn = document.getElementById('start-btn');
+            const loaderBox = document.getElementById('loader-box');
+
+            if (pBar) pBar.style.width = percent + '%';
+            if (pStatus) pStatus.textContent = `Menyiapkan Kenangan... ${percent}%`;
+
+            if (loadedItemsCount >= total || percent >= 100) {
+                if (renderer && scene && camera) {
+                    renderer.compile(scene, camera);
+                }
+                setTimeout(() => {
+                    if (loaderBox) loaderBox.style.display = 'none';
+                    if (startBtn) {
+                        startBtn.style.display = 'inline-block';
+                        startBtn.style.animation = 'fadeInUp 0.4s ease forwards';
+                    }
+                }, 350);
+            }
+        }
+
         function createSpaceRing() {
             ringGroup = new THREE.Group();
             const textureLoader = new THREE.TextureLoader();
             const planeGeo = new THREE.PlaneGeometry(1, 1);
             const defaultTexture = createDefaultCardTexture();
+
+            // Preload media
+            const textureCache = {};
+            config.photos.forEach((item) => {
+                const imgUrl = item.url;
+                if (imgUrl.endsWith('.mp4') || imgUrl.endsWith('.webm') || imgUrl.endsWith('.mov')) {
+                    const video = document.createElement('video');
+                    video.src = imgUrl;
+                    video.muted = true;
+                    video.loop = true;
+                    video.playsInline = true;
+                    video.crossOrigin = 'anonymous';
+                    video.preload = 'metadata';
+                    video.addEventListener('loadeddata', () => {
+                        const vidTex = new THREE.VideoTexture(video);
+                        vidTex.minFilter = THREE.LinearFilter;
+                        vidTex.magFilter = THREE.LinearFilter;
+                        textureCache[imgUrl] = { tex: vidTex, video: video };
+                        updateLoadingProgress(imgUrl);
+                    });
+                    video.addEventListener('error', () => {
+                        updateLoadingProgress(imgUrl);
+                    });
+                } else {
+                    textureLoader.load(imgUrl, (tex) => {
+                        tex.encoding = THREE.sRGBEncoding;
+                        textureCache[imgUrl] = { tex: tex };
+                        updateLoadingProgress(imgUrl);
+                    }, undefined, () => {
+                        updateLoadingProgress(imgUrl);
+                    });
+                }
+            });
 
             for (let i = 0; i < config.photoCount; i++) {
                 const data = config.photos[i % config.photos.length];
@@ -635,7 +750,13 @@
 
                 const mesh = new THREE.Mesh(planeGeo, material);
                 
-                if (imgUrl.endsWith('.mp4') || imgUrl.endsWith('.webm') || imgUrl.endsWith('.mov')) {
+                if (textureCache[imgUrl]) {
+                    mesh.material.map = textureCache[imgUrl].tex;
+                    mesh.material.needsUpdate = true;
+                    if (textureCache[imgUrl].video) {
+                        textureCache[imgUrl].video.play().catch(() => {});
+                    }
+                } else if (imgUrl.endsWith('.mp4') || imgUrl.endsWith('.webm') || imgUrl.endsWith('.mov')) {
                     const video = document.createElement('video');
                     video.src = imgUrl;
                     video.muted = true;
@@ -650,13 +771,15 @@
                         mesh.material.map = vidTex;
                         mesh.material.needsUpdate = true;
                         video.play().catch(() => {});
+                        updateLoadingProgress(imgUrl);
                     });
                 } else {
                     textureLoader.load(imgUrl, (tex) => {
                         mesh.material.map = tex;
                         mesh.material.needsUpdate = true;
+                        updateLoadingProgress(imgUrl);
                     }, undefined, (err) => {
-                        // keeps defaultTexture gracefully
+                        updateLoadingProgress(imgUrl);
                     });
                 }
 
