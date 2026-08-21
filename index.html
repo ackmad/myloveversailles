@@ -401,43 +401,24 @@
         // CONFIGURATION (SETTINGS)
         // ==========================================
         
-        // UPDATE: Data sekarang berupa object agar bisa ada deskripsinya
+        // UPDATE: Data foto dan video dari gallery/media
         const config = {
             photos: [
-                { url: 'assets/image/myUnivers/1.jpeg', desc: "Di sinilah semuanya dimulai — langkah pertama kita bersama di bawah nama Versailles. Mungkin waktu itu kita belum saling kenal, tapi dari momen ini, sebuah cerita yang tak terlupakan pun terukir. 🌱 Kelompok 6, Sektor 1 Transform, UPI Cibiru." },
-                { url: 'assets/image/myUnivers/2.jpeg', desc: "Momen pertama yang mengajarkan kita bahwa kebersamaan itu bukan soal lamanya kenal — tapi soal bagaimana kita bisa tertawa lepas bersama, bahkan di hari-hari pertama MOKAKU. Kenangan ini bukan sekadar foto. 📸✨" },
-                { url: 'assets/image/myUnivers/3.jpeg', desc: "Perjalanan pertama bersama di luar kampus. Saat itu kita belajar bahwa persahabatan tumbuh bukan hanya di ruang kelas, tapi juga di setiap langkah perjalanan yang kita tempuh bersama. 🛣️ Versailles melangkah ke mana saja, bersama." },
-                { url: 'assets/image/myUnivers/4.jpeg', desc: "Kadang kebersamaan itu lahir dari hal yang tak terduga — bahkan dari momen tak terencana sekalipun. Setiap kenangan di sini adalah bukti bahwa Versailles bukan sekadar nama kelompok, tapi rumah kedua kita selama MOKAKU. 🏠💜" },
-                { url: 'assets/image/myUnivers/5.jpeg', desc: "Ada momen-momen kecil yang tak perlu banyak kata untuk dimaknai. Cukup lihat fotonya, dan rasakan sendiri hangatnya — karena setiap senyum di sini menyimpan cerita yang hanya kita yang tahu. 🫣💫" },
-                { url: 'assets/image/myUnivers/6.jpeg', desc: "Momen seperti ini yang akan paling dirindukan — ketika waktu terasa ringan, tawa datang tanpa alasan, dan kita sadar: inilah yang namanya kebersamaan sejati. Versailles, kita pernah seindah ini. 🌸" },
-                { url: 'assets/image/myUnivers/7.jpeg', desc: "Di balik setiap tawa yang terdengar ringan, ada ikatan yang semakin kuat terjalin. MOKAKU mengajarkan kita bahwa dari orang-orang asing pun bisa lahir persaudaraan yang tulus. Kelompok 6 — kita nyata. ✨" },
-                { url: 'assets/image/myUnivers/8.jpeg', desc: "Hari-hari MOKAKU mengajak kita keluar dari zona nyaman — bertemu hal baru, menjelajah bersama, dan menemukan bahwa bersama kelompok ini, segalanya terasa lebih menyenangkan. Ini bukan sekadar jalan-jalan. Ini memori. 🦁🌿" },
-                { url: 'assets/image/myUnivers/9.jpeg', desc: "MOKAKU bukan hanya soal upacara dan tugas kelompok. Di sela-selanya, kita menemukan sisi-sisi baru dari satu sama lain — bakat tersembunyi, semangat yang menular, dan kepribadian yang membuat Versailles semakin berwarna. 🎮🔥" },
-                { url: 'assets/image/myUnivers/10.jpeg', desc: "Tawa paling tulus itu lahir dari hal-hal sederhana yang tak pernah kita rencanakan. Dan momen ini adalah salah satunya — bukti bahwa kebahagiaan Versailles tidak perlu mahal, cukup kita semua hadir bersama. 😄🐐" },
-                { url: 'assets/image/myUnivers/11.jpeg', desc: "Ekspresi wajah yang tak bisa dibohongi — di sini tersimpan kegembiraan yang murni. Inilah wajah-wajah Versailles Kelompok 6 saat merasakan bahwa MOKAKU, dengan segala dinamikanya, adalah pengalaman yang luar biasa. 🌟" },
-                { url: 'assets/image/myUnivers/12.jpeg', desc: "Penutupan hari yang panjang — tapi rasanya seperti baru satu jam berlalu. Begitulah waktu ketika dihabiskan bersama orang-orang yang tepat. MOKAKU mengajarkan kita: waktu yang bermakna selalu terasa singkat. ⏳💜" },
-                { url: 'assets/image/myUnivers/13.jpeg', desc: "Bahkan di balik layar pun, Versailles tetap hadir. Karena kebersamaan kita bukan hanya saat kamera mengarah — tapi di setiap sudut momen yang mungkin tidak semua orang lihat. Sektor 1 Transform selalu ada. 🕵️✨" },
-                { url: 'assets/image/myUnivers/14.jpeg', desc: "Di tengah padatnya agenda MOKAKU, kita pun menemukan waktu untuk sekadar duduk, tertawa, dan menikmati momen bersama. Karena istirahat terbaik adalah saat kita rehat di lingkungan yang menyenangkan. 🎬🌙" },
-                { url: 'assets/image/myUnivers/15.jpeg', desc: "Hujan bukan penghalang bagi Versailles — justru di sinilah kenangan paling berkesan itu lahir. Basah bersama, tertawa bersama. MOKAKU mengajarkan kita bahwa solidaritas bisa tumbuh bahkan di tengah hujan sekalipun. 🌧️💙" },
-                { url: 'assets/image/myUnivers/16.jpeg', desc: "Ada momen yang tak perlu penjelasan panjang — cukup pandang, dan senyum itu pun hadir sendiri. Ini adalah salah satu wajah Versailles yang jujur, apa adanya, dan justru itulah yang membuatnya berharga. 👀💫" },
-                { url: 'assets/image/myUnivers/17.jpeg', desc: "Seorang mahasiswa baru yang mencari ilmu — bahkan di luar jam MOKAKU pun, semangat belajar itu tetap menyala. Versailles bukan hanya tentang keseruan, tapi tentang tumbuh menjadi pribadi yang lebih baik setiap harinya. 📚✨" },
-                { url: 'assets/image/myUnivers/18.jpeg', desc: "Karakter unik setiap anggota Versailles adalah kekayaan kita. Dari yang paling serius sampai yang paling kocak — semua berpadu menjadi satu warna yang indah. Dan di situlah letak keistimewaan Kelompok 6. 🌈" },
-                { url: 'assets/image/myUnivers/19.jpeg', desc: "Bahkan tanpa direncanakan, kita bisa selaras — seolah jiwa Versailles sudah menyatu. Mungkin ini pertanda bahwa kelompok ini memang ditakdirkan untuk bersama, berjuang bersama di MOKAKU, dan mengenang bersama selamanya. 💜🎽" },
-                { url: 'assets/image/myUnivers/20.jpeg', desc: "Mengabadikan momen bersama adalah cara kita melawan lupa. Photobooth ini bukan sekadar foto — ini adalah deklarasi: bahwa Versailles Kelompok 6 pernah ada, pernah bersama, dan akan selalu dikenang. 📷🌸" },
-                { url: 'assets/image/myUnivers/21.jpeg', desc: "Foto yang mungkin tak sempurna — tapi justru di situlah letak keautentikannya. MOKAKU mengajarkan kita bahwa momen terbaik tak selalu yang paling terencana. Yang terpenting adalah kita ada, kita hadir, kita bersama. 💫" },
-                { url: 'assets/image/myUnivers/22.jpeg', desc: "Setiap anggota Versailles membawa keunikannya sendiri — dan di sinilah salah satu momen terbaik yang membuktikan itu. Keberanian untuk tampil apa adanya adalah keindahan yang sesungguhnya. Versailles, kalian luar biasa. 🌟💜" },
-                { url: 'assets/image/myUnivers/25.jpeg', desc: "Jarak tidak pernah benar-benar memisahkan. Karena Versailles sudah tertanam jauh di dalam hati masing-masing dari kita. Di mana pun kita berada kelak, kenangan MOKAKU ini akan selalu menjadi titik pulang yang hangat. 💜🏠" },
-                { url: 'assets/image/myUnivers/28.jpeg', desc: "Bahkan hal-hal kecil yang terasa sepele di saat itu, kini menjadi bagian dari cerita Versailles yang tak tergantikan. Setiap detailnya, setiap tawa kecilnya — semua adalah bagian dari perjalanan kita yang berharga. ✨" },
-                { url: 'assets/image/myUnivers/29.jpeg', desc: "Makan bersama adalah ritual paling sederhana namun paling bermakna dalam kebersamaan. Di sini, Versailles bukan hanya berbagi makanan — tapi juga berbagi cerita, tawa, dan energi untuk terus menjalani hari-hari MOKAKU. 🍜❤️" },
-                { url: 'assets/image/myUnivers/30.jpeg', desc: "MOKAKU juga mengajak kita mengenal pengalaman baru yang belum pernah kita coba sebelumnya. Dan momen pertama itu selalu lebih spesial ketika dijalani bersama orang-orang dari Versailles. Kenangan tak ternilai. 🌿🎨" },
-                { url: 'assets/image/myUnivers/31.jpeg', desc: "Sebelum petualangan dimulai, kita isi energi bersama. Inilah esensi dari Versailles — saling menguatkan, saling mendukung, dari hal-hal terkecil hingga momen-momen terbesar selama MOKAKU di UPI Cibiru. ⛵🌊" },
-                { url: 'assets/image/myUnivers/32.jpeg', desc: "Momen tak terduga yang justru menjadi kenangan paling jujur. Di sinilah kita — Versailles Kelompok 6, tanpa filter, tanpa pura-pura, hanya kita yang seutuhnya. Dan itu jauh lebih indah dari apapun. 🫣✨" },
-                { url: 'assets/image/myUnivers/33.jpeg', desc: "Sehat jiwa dan raga adalah modal utama melewati MOKAKU. Dan momen ini adalah bukti bahwa Versailles bukan hanya kuat dalam kebersamaan, tapi juga dalam semangat menjaga diri. Sektor 1 Transform — terus bergerak! 💪🌅" },
-                // VIDEO
-                { url: 'assets/image/myUnivers/vid23.mp4', desc: "🎥 VIDEO MEMORY\n\nSetiap detik yang terekam adalah bukti bahwa Versailles hidup — penuh warna, penuh tawa, penuh makna. Mungkin tampak sederhana, tapi inilah autentisitas kita yang paling nyata selama MOKAKU. 🎬💜" },
-                { url: 'assets/image/myUnivers/vid24.mp4', desc: "🎥 VIDEO MEMORY\n\nKeseruan yang terabadikan — karena momen terbaik itu layak untuk diabadikan dan dikenang. Begitulah Versailles: tidak hanya menjalani MOKAKU, tapi juga merayakannya dengan sepenuh hati. 🌟🎥" },
-                { url: 'assets/image/myUnivers/vid26.mp4', desc: "🎥 VIDEO MEMORY\n\nPerdana — dan penuh semangat. Karena bagi Versailles, setiap langkah pertama adalah awal dari petualangan yang lebih besar. MOKAKU hanyalah babak pertama dari perjalanan panjang kita di UPI Cibiru. 🚀✨" },
-                { url: 'assets/image/myUnivers/vid27.mp4', desc: "🎥 VIDEO MEMORY\n\nIlmu yang datang di momen yang tepat selalu membekas lebih dalam. Di sinilah kami, Versailles Kelompok 6 Sektor 1 Transform, menyerap setiap pelajaran — karena kami sadar, inilah fondasi awal perjalanan kami sebagai mahasiswa UPI Cibiru. 🎓💜" },
+                { url: 'gallery/media/1.jpeg', desc: "Di sinilah semuanya dimulai — langkah pertama kita bersama di bawah nama Versailles. 🌱 Kelompok 6, Sektor 1 Transform, UPI Cibiru." },
+                { url: 'gallery/media/2.jpeg', desc: "Momen pertama yang mengajarkan kita bahwa kebersamaan itu bukan soal lamanya kenal — tapi soal bagaimana kita bisa tertawa lepas bersama. 📸✨" },
+                { url: 'gallery/media/3.jpeg', desc: "Perjalanan pertama bersama di luar kampus. Persahabatan tumbuh di setiap langkah yang kita tempuh bersama. 🛣️ Versailles melangkah bersama." },
+                { url: 'gallery/media/4.jpeg', desc: "Setiap kenangan di sini adalah bukti bahwa Versailles bukan sekadar nama kelompok, tapi rumah kedua kita selama MOKAKU. 🏠💜" },
+                { url: 'gallery/media/5.jpeg', desc: "Cukup lihat fotonya, dan rasakan sendiri hangatnya — karena setiap senyum di sini menyimpan cerita kenangan indah. 🫣💫" },
+                { url: 'gallery/media/6.jpeg', desc: "Momen seperti ini yang akan paling dirindukan — ketika waktu terasa ringan dan tawa datang tanpa alasan. 🌸" },
+                { url: 'gallery/media/7.jpeg', desc: "Di balik setiap tawa, ada ikatan yang semakin kuat terjalin. Kelompok 6 — kita nyata. ✨" },
+                { url: 'gallery/media/8.jpeg', desc: "Hari-hari MOKAKU mengajak kita keluar dari zona nyaman — bersama kelompok ini, segalanya terasa menyenangkan. 🦁🌿" },
+                { url: 'gallery/media/9.jpeg', desc: "MOKAKU bukan hanya soal upacara dan tugas, tapi tentang kebersamaan dan keceriaan bersama. 🎮🔥" },
+                { url: 'gallery/media/10.jpeg', desc: "Tawa paling tulus lahir dari hal-hal sederhana. Kebahagiaan Versailles cukup saat kita semua hadir bersama. 😄🐐" },
+                { url: 'gallery/media/11.jpeg', desc: "Ekspresi kegembiraan murni — inilah wajah-wajah Versailles Kelompok 6 saat MOKAKU. 🌟" },
+                { url: 'gallery/media/12.jpeg', desc: "Penutupan hari yang panjang — waktu yang bermakna selalu terasa singkat saat dihabiskan bersama. ⏳💜" },
+                { url: 'gallery/media/13.jpeg', desc: "Bahkan di balik layar pun, Versailles tetap hadir. Sektor 1 Transform selalu ada. 🕵️✨" },
+                { url: 'gallery/media/14.jpeg', desc: "Di tengah padatnya agenda MOKAKU, kita selalu menemukan waktu untuk tertawa bersama. 🎬🌙" },
+                { url: 'gallery/media/15.mp4', desc: "🎥 VIDEO MEMORY\n\nSetiap detik yang terekam adalah bukti bahwa Versailles hidup — penuh warna, penuh tawa, penuh makna. 🎬💜" }
             ],
             // UPDATE: Planet lebih besar, foto lebih kecil tapi banyak
             photoCount: 140,      
@@ -654,12 +635,30 @@
 
                 const mesh = new THREE.Mesh(planeGeo, material);
                 
-                textureLoader.load(imgUrl, (tex) => {
-                    mesh.material.map = tex;
-                    mesh.material.needsUpdate = true;
-                }, undefined, (err) => {
-                    // keeps defaultTexture gracefully
-                });
+                if (imgUrl.endsWith('.mp4') || imgUrl.endsWith('.webm') || imgUrl.endsWith('.mov')) {
+                    const video = document.createElement('video');
+                    video.src = imgUrl;
+                    video.muted = true;
+                    video.loop = true;
+                    video.playsInline = true;
+                    video.crossOrigin = 'anonymous';
+                    video.preload = 'metadata';
+                    video.addEventListener('loadeddata', () => {
+                        const vidTex = new THREE.VideoTexture(video);
+                        vidTex.minFilter = THREE.LinearFilter;
+                        vidTex.magFilter = THREE.LinearFilter;
+                        mesh.material.map = vidTex;
+                        mesh.material.needsUpdate = true;
+                        video.play().catch(() => {});
+                    });
+                } else {
+                    textureLoader.load(imgUrl, (tex) => {
+                        mesh.material.map = tex;
+                        mesh.material.needsUpdate = true;
+                    }, undefined, (err) => {
+                        // keeps defaultTexture gracefully
+                    });
+                }
 
                 const angle = Math.random() * Math.PI * 2;
                 const radius = config.ringRadiusInner + Math.random() * (config.ringRadiusOuter - config.ringRadiusInner);
